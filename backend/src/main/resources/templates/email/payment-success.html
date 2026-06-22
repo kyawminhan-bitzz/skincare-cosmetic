@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation - LUMIÈRE</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #F5F0E8;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .header {
+            background: linear-gradient(135deg, #2D2A24 0%, #4A453C 100%);
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            color: #D4A574;
+            font-size: 28px;
+            margin: 0;
+            letter-spacing: 3px;
+            font-weight: normal;
+        }
+        .header p {
+            color: #A89F94;
+            margin: 5px 0 0;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2D2A24;
+            margin-bottom: 20px;
+        }
+        .order-card {
+            background: #F9F5F0;
+            border-radius: 16px;
+            padding: 20px;
+            margin: 25px 0;
+            border-left: 4px solid #D4A574;
+        }
+        .order-title {
+            font-size: 14px;
+            color: #D4A574;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+        .order-id {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2D2A24;
+            margin-bottom: 15px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.2);
+        }
+        .detail-label {
+            color: #A89F94;
+            font-size: 13px;
+        }
+        .detail-value {
+            color: #2D2A24;
+            font-weight: 500;
+            font-size: 13px;
+        }
+        .amount {
+            font-size: 18px;
+            color: #D4A574;
+            font-weight: bold;
+        }
+        .status-badge {
+            display: inline-block;
+            background: #27ae60;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .footer {
+            background: #F9F5F0;
+            padding: 20px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+        }
+        .footer p {
+            color: #A89F94;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+        .btn {
+            display: inline-block;
+            background: #D4A574;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons a {
+            color: #D4A574;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+        @media (max-width: 600px) {
+            .content {
+                padding: 25px 20px;
+            }
+            .order-id {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div style="padding: 20px;">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>LUMIÈRE</h1>
+                <p>SKINCARE & COSMETIC</p>
+            </div>
+            
+            <!-- Content -->
+            <div class="content">
+                <div class="greeting">
+                    Dear <strong th:text="${customerName}">Customer</strong>,
+                </div>
+                
+                <p style="color: #666; line-height: 1.6;">
+                    Thank you for your purchase! We are delighted to inform you that your payment has been 
+                    <strong style="color: #27ae60;">successfully verified</strong>.
+                </p>
+                
+                <!-- Order Details Card -->
+                <div class="order-card">
+                    <div class="order-title">ORDER CONFIRMATION</div>
+                    <div class="order-id">#<span th:text="${orderId}">000000</span></div>
+                    
+                    <div class="detail-row">
+                        <span class="detail-label">Order Date</span>
+                        <span class="detail-value" th:text="${orderDate}">May 21, 2025</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Method</span>
+                        <span class="detail-value" th:text="${paymentMethod}">Bank Transfer</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Transaction ID</span>
+                        <span class="detail-value" th:text="${transactionId}">TXN-123456</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Payment Status</span>
+                        <span class="detail-value">
+                            <span class="status-badge">✓ PAID</span>
+                        </span>
+                    </div>
+                    <div class="detail-row" style="border-bottom: none; margin-top: 10px;">
+                        <span class="detail-label">Total Amount</span>
+                        <span class="detail-value amount" th:text="${amount}">0 Ks</span>
+                    </div>
+                </div>
+                
+                <!-- What's Next -->
+                <div style="margin: 25px 0;">
+                    <h4 style="color: #2D2A24; margin-bottom: 15px;">✨ What's Next?</h4>
+                    <p style="color: #666; line-height: 1.6; margin-bottom: 10px;">
+                        Your order is now being processed. You will receive another email when your items are shipped.
+                    </p>
+                </div>
+                
+                <!-- Button -->
+                <div style="text-align: center;">
+                    <a href="#" class="btn" th:href="${trackingUrl}">TRACK YOUR ORDER</a>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="footer">
+                <p>LUMIÈRE Skincare & Cosmetic</p>
+                <p>Quality ingredients for radiant skin</p>
+                <div class="social-icons">
+                    <a href="#">📷</a>
+                    <a href="#">📘</a>
+                    <a href="#">🐦</a>
+                </div>
+                <p style="font-size: 11px; margin-top: 15px;">
+                    This is an automated message, please do not reply.<br>
+                    &copy; 2025 LUMIÈRE. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
